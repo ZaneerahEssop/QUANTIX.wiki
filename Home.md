@@ -79,8 +79,8 @@ Set up a local version of the Event Planner app by cloning the repository. This 
 
 ### 1. Clone the Repository
 ```
-git clone https://github.com/yourusername/event-planner.git
-cd event-planner 
+git clone https://github.com/ZaneerahEssop/QUANTIX.git
+cd "path to cloned repo location" 
 ```
 
 ## 2. Install Dependencies
