@@ -151,5 +151,6 @@ git commit -m "type: description"  # Commit with message
 git push origin [your-name]        # Push to your branch
 ```
 
-**Team Members**: raeesa, imaan, zaneerah, ammaarah, tariro, karabo  
+**Team Members**: Raeesa, Imaan, Zaneerah, Ammaarah, Tariro, Karabo  
+
 **Remember**: Always work on your own branch, create PRs to merge to main!
