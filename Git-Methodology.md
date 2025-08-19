@@ -1,5 +1,3 @@
-# Git Methodology
-
 ## Team Branching Strategy
 
 ### Branch Structure
