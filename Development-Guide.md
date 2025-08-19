@@ -1,5 +1,3 @@
-# Development Guide 
-
 This guide explains how to set up a **development environment** for the Event Planner project, including a development database, API, and site.
 
 ---
