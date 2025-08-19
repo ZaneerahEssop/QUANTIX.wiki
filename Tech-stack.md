@@ -1,6 +1,6 @@
 # 🛠️ Technology Stack  
 
- 
+ ## **Fronted & Backend**
 | Component       | Choice           | Justification                                                                 |  
 |-----------------|------------------|-------------------------------------------------------------------------------|  
 | Framework       | React            | Component-based, large ecosystem, team familiarity.                          |  
@@ -8,7 +8,7 @@
 | Authentication  | Firebase Auth    | Pre-built Google/GitHub login, saves development time.                       |  
 | Database     | Firestore        | NoSQL flexibility, real-time updates for guest/vendor data.                   |  
 
-## **DevOps & Tools**  
+## **Tools**  
 | Category        | Tools            | Purpose                                                                       |  
 |-----------------|------------------|-------------------------------------------------------------------------------|  
 | Version Control | Git/GitHub       | Branching, PRs, and team collaboration.                                       |  
