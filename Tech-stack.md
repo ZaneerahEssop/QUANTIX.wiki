@@ -11,5 +11,6 @@
 |-----------------|------------------|-------------------------------------------------------------------------------|  
 | Version Control | Git/GitHub       | Branching, PRs, and team collaboration.                                       |  
 | Linting         | ESLint + Prettier| Code consistency and error prevention.                                        |  
-| Design          | Figma + Pen/Paper           | Wireframing and prototyping.                                                  |  
-| Project Mgmt    | Github Pages           | Agile task tracking with Sprint backlogs.                                     |  
+| Design          | Figma + Pen/Paper + Lovable           | Wireframing and prototyping.                             |  
+| Project Mgmt    | Github Projects  | Agile task tracking with Sprint backlogs.                                     | 
+| Documentation |   Github Wiki      | Store all documents meant for the project 
