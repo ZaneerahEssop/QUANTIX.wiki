@@ -42,7 +42,7 @@ We are following Scrum methodology with 2-4 week sprints, using GitHub Projects 
 
 ### Board Columns
 1. **Backlog** - All user stories
-2. **Sprint Backlog** - Current sprint stories
+2. **To Do** - Current sprint stories
 3. **In Progress** - Active development
 4. **Review** - Awaiting code review/testing
 5. **Done** - Completed and merged
