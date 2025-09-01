@@ -1,32 +1,30 @@
-This document outlines our use of Firebase Authentication for user sign-up, login, and session management.
+This document outlines our use of Firebase Authentication for user sign-up, login, and session management, including our custom role-based access control system.
 
 ---
 
 ## What is Firebase Authentication?
-**Firebase Authentication** is a backend service provided by Google that offers ready-made UI libraries and easy-to-use SDKs to authenticate users to your application. It handles the complexity of user management and provides secure, scalable identity solutions.
-
-We use it to manage our entire authentication flow, including email/password sign-up and social logins with Google.
+**Firebase Authentication** is a backend service by Google that offers ready-made UI libraries and easy-to-use SDKs to authenticate users. It handles the complexity of user management and provides secure, scalable identity solutions, including email/password and social logins.
 
 - **Official Website:** [Firebase Authentication](https://firebase.google.com/products/auth)
 - **Official Docs:** [Firebase Authentication Documentation](https://firebase.google.com/docs/auth)
 
 ---
 
-## ⚖️ Justification: Why We Chose Firebase Authentication
+## ⚖️ Justification: Why We Chose It
 Using Firebase Authentication was a strategic choice for its tight integration with our backend and its ease of use.
 
-- **Deep Integration with Firestore:** This is the most significant advantage. Firebase Authentication is natively integrated with our Firestore database, allowing us to write powerful **Security Rules**. For example, we can easily enforce rules like "a user can only read or write their own documents," which is fundamental to our application's security.
+- **Deep Integration with Firestore:** Firebase Authentication is natively integrated with our Firestore database, allowing us to write powerful **Security Rules**. For example, we can easily enforce rules like "a user can only read or write their own documents," which is fundamental to our application's security.
 - **Fully Managed Service:** Firebase provides a complete, serverless backend for authentication. This saved us from having to build, secure, and maintain our own user identity system from scratch.
-- **Excellent Developer Experience:** The Firebase SDK (`firebase/auth`) for React is well-documented and provides simple methods for signing users in, out, and observing their authentication state across the application.
-- **Cost-Effective:** The service has a generous free tier that is more than sufficient for our project's current scale, making it an economical choice.
+- **Excellent Developer Experience:** The Firebase SDK (`firebase/auth`) for React is well-documented and provides simple methods for signing users in, out, and observing their authentication state.
+- **Cost-Effective:** The service has a generous free tier that is more than sufficient for our project's current scale.
 
 ---
 
-## 🛠️ How It's Implemented
-Our authentication flow is handled entirely by the Firebase SDK, from the user interface to session management.
+## 🛠️ Implementation Details
+This section covers the architecture and technical details of our authentication system.
 
 ### Environment Variables
-To connect to our Firebase project, the following variables must be set in your `.env.local` file. You can find these values in your Firebase project's settings.
+To connect to our Firebase project, the following variables must be set in your `.env.local` file.
 
 **⚠️ Important:** Never commit your `.env` file or secret keys to version control.
 
@@ -40,15 +38,35 @@ REACT_APP_FIREBASE_APP_ID=yourAppId
 
 
 ### Key Code Files
-- **Firebase Initialization:** The core Firebase configuration and app initialization is located in `src/firebase/firebaseConfig.js`.
-- **Authentication Context:** We use a React Context to manage and provide the current user's authentication state throughout the application. This is defined in `src/contexts/AuthContext.js`.
-- **UI Components:** The login and sign-up forms that call the Firebase authentication functions are located in `src/components/Login.js` and `src/components/Signup.js`.
 
-### Authentication Flow
-1.  A user navigates to the login page within our application.
-2.  They click a button like "Sign in with Google" or submit an email/password form.
-3.  The UI component calls the relevant function from the Firebase SDK (e.g., `signInWithPopup()` or `signInWithEmailAndPassword()`).
-4.  Firebase handles the entire authentication process, showing a pop-up for Google sign-in or verifying the credentials.
-5.  Upon a successful login, the Firebase SDK returns a `user` object containing their credentials and unique UID.
-6.  Our `AuthContext` uses an `onAuthStateChanged` listener to detect this change and updates its state with the new user object.
-7.  Because our application is wrapped in this context, all components re-render with the authenticated user's information, and the user is granted access to protected routes and data.
+#### 1. Firebase Configuration
+- **File:** `src/firebase.js`
+- **Purpose:** Central configuration and initialization of all Firebase services.
+- **Key Features:**
+    - Firebase app initialization using environment variables.
+    - Exports auth, firestore, and storage service instances.
+    - Google Authentication provider configuration.
+
+#### 2. Authentication Pages
+- **Login Page (`src/pages/LoginPage.jsx`):** Handles user sign-in using email/password and Google Sign-In. Includes form validation, error handling, and redirects users based on their role after a successful login.
+- **Signup Page (`src/pages/SignUp.jsx`):** Manages new user registration, including password confirmation and role selection (Planner/Vendor).
+
+### Authentication Flow & State Management
+The system is built on a direct integration with Firebase Authentication, managing state at the component level.
+- **Key Component:** The `onAuthStateChanged` listener is used to track the user's authentication state in real-time across the application.
+- **Session Management:** The listener handles user sessions and persists login state across page refreshes.
+- **Data Fetching:** When the authentication state changes (e.g., on login), the user's profile and role data are fetched from Firestore.
+
+### Role-Based Access Control (RBAC)
+We use a custom role management system built on top of Firebase.
+- **Implementation:** User roles (`Planner`, `Vendor`) are stored in a dedicated collection within Firestore, linked to the user's UID.
+- **Protected Routes:** The application uses this role data to protect routes, ensuring that users can only access pages and dashboards appropriate for their role.
+
+### Security & Integrations
+- **Secure Management:** Firebase Authentication securely manages all user credentials.
+- **Data Protection:** Firestore security rules are configured to protect data, restricting access based on user authentication and role.
+- **Key Integrations:**
+    - **Firebase Authentication:** Manages core user identity.
+    - **Firestore:** Stores user profiles and role information.
+    - **Google Sign-In:** Provides a social authentication option.
+    - **Protected Routes:** Enforces role-based access within the React application.
