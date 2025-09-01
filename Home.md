@@ -5,6 +5,15 @@ Welcome to the QUANTIX wiki!
 
 A web application that helps users prepare and manage all aspects of an upcoming event, including guest invitations, vendor bookings, and event design. It provides tools for creating guest lists, managing vendors and venues, tracking RSVPs
 
+## 📚 Wiki Navigation
+* [[Click here for setup of development environment|Development Guide]]
+* [[Guide on using github|Git Methodology]]
+* [[Guide on project managing|Project Management Methodology]]
+* [[Development plan|Roadmap]]
+* [[Technology componenets in use|Tech Stack]]
+* [[Full database schema|Database Documentation]]
+* [[Documenting external code|Third-Party Code Documentation]]
+* [[Code testing|Testing]]
 
 ## 🚀 Features
 👥 Guest Management:  
