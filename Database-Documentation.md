@@ -1,4 +1,4 @@
-# 🗃️ Database Documentation: Cloud Firestore
+# Cloud Firestore
 
 This document provides a comprehensive overview of the application's database structure, security rules, and data flow. Our database is built on **Firebase Firestore**, a NoSQL document database hosted on the Google Cloud Platform.
 
