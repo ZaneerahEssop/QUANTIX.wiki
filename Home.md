@@ -7,12 +7,12 @@ A web application that helps users prepare and manage all aspects of an upcoming
 
 ## 📚 Wiki Navigation
 * [[Click here for setup of development environment|Development Guide]]
-* [[Guide on using github|Git Methodology]]
-* [[Guide on project managing|Project Management Methodology]]
+* [[Our guide on using github|Git Methodology]]
+* [[Our Guide on project managing|Project Management Methodology]]
 * [[Development plan|Roadmap]]
-* [[Technology componenets in use|Tech Stack]]
+* [[Technology Stack|Tech Stack]]
 * [[Full database schema|Database Documentation]]
-* [[Documenting external code|Third-Party Code Documentation]]
+* [[Documenting third party code|Third-Party Code Documentation]]
 * [[Code testing|Testing]]
 
 ## 🚀 Features
