@@ -101,7 +101,7 @@ A task is complete when:
 ## Communication
 
 ### Tools
-- **Daily updates**: GitHub Projects comments
+- **Daily updates**: WhatsApp team chat
 - **Blockers**: WhatsApp team chat
 - **Meetings**: In person/Discord for ceremonies
 - **Documentation**: GitHub Wiki
@@ -123,5 +123,3 @@ A task is complete when:
 - Bug tracking through GitHub Issues
 
 ---
-
-**Sprint Goal**: Deliver working authentication and basic user management by end of Sprint 1
