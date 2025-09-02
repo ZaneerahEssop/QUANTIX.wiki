@@ -17,9 +17,7 @@ We use a multi-layered approach to ensure quality, prioritizing fast, reliable t
 
 * **Unit Tests**: Test individual functions and components in isolation with Vitest.
 * **Integration Tests**: Verify interactions between components and services with Vitest.
-* **E2E Tests**: Test complete user flows with a separate tool like Playwright.
 * **API Tests**: Directly test API endpoints for stability and performance.
-* **Visual & Accessibility Tests**: Ensure UI consistency and usability for all users.
 
 ---
 
