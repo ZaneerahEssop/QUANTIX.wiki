@@ -10,7 +10,7 @@ A web application that helps users prepare and manage all aspects of an upcoming
 * [[Guide on using github|Git Methodology]]
 * [[Guide on project managing|Project Management Methodology]]
 * [[Development plan|Roadmap]]
-* [[Technology Stack|Tech Stack]]
+* [[Technology Stack|Technology Stack]]
 * [[Full database schema|Database Documentation]]
 * [[Documenting third party code|Third-Party Code Documentation]]
 * [[Code testing|Testing]]
