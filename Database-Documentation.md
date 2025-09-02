@@ -16,6 +16,10 @@ Firestore was selected for its powerful features that align with our application
 ### 🏛️ Database Schema
 Our data is organized into several top-level collections, each containing documents that represent a specific entity.
 
+
+<img width="2729" height="3840" alt="Untitled diagram _ Mermaid Chart-2025-09-02-094451" src="https://github.com/user-attachments/assets/e6eb5112-b157-4052-b2e2-3c5ef8081a2d" />
+
+
 ---
 
 ### 🔐 Security Rules
