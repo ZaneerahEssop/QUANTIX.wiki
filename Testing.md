@@ -47,7 +47,7 @@ Here are the most common commands for running tests locally:
 ## Writing Tests ✍️
 
 ### File Structure
-* Place test files next to the code they test with a `.test.jsx` or `.spec.jsx` suffix.
+* Place test files next to the code they test with a `.test.jsx`.
 * Use `__tests__` directories for shared test utilities.
 
 ### Example Test
