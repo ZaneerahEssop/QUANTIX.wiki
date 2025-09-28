@@ -33,15 +33,14 @@ Here are the most common commands for running tests locally:
 * **Watch Mode**: Run tests in watch mode during development.
     ```bash
     npx jest --watch
-    ```
+
 * **Specific Tests**: Run tests that match a specific filename or pattern.
     ```bash
     npx jest ComponentName
-    ```
+
 * **Coverage Report**: Generate a test coverage report in the `./coverage` directory. We aim for at least **80% coverage** on all code and **95%+ on critical paths**.
     ```bash
     npx jest --coverage
-    ```
 
 ---
 
