@@ -29,7 +29,7 @@ Here are the most common commands for running tests locally:
 * **Run all test**: Run all test files.
 ```bash
     npx jest
-    ```
+
 * **Watch Mode**: Run tests in watch mode during development.
     ```bash
     npx jest --watch
