@@ -8,8 +8,8 @@ Our testing strategy is a key part of our development process. We've chosen **Je
 * **Ease of Use**: It provides a simple API and zero-config setup for most projects.
 * **Built-in Assertions**: Jest comes with a set of built-in assertion functions that allow you to test different conditions in your code. These assertions include expect, which is used to make assertions about your code's behaviour.
 * **Asynchronous Testing** : Jest provides tools for testing asynchronous code, including support for promises and async/await syntax. This makes it easy to test functions that involve asynchronous operations.
-* **Visual Diff and Effective Verbosity **: When tests fail you want to know exactly what went wrong fast. Jest highlights the file, line number, and exact code causing the failure, complete with syntax colouring and arrows pointing to the issue. When comparing objects, Jest provides detailed visual diffs, even for nested keys, so you can immediately spot what’s mismatched. This lets you spend more time fixing issues instead of finding the issues.
-* **Relaxed conventions **: Jest is not strict on the test suite syntax used, but rather does its best to optimize productivity instead of strict conventions. Whether one writes test(), or a nested describe() with test(), or use it(), jest will run the test suite.
+* **Visual Diff and Effective Verbosity** : When tests fail you want to know exactly what went wrong fast. Jest highlights the file, line number, and exact code causing the failure, complete with syntax colouring and arrows pointing to the issue. When comparing objects, Jest provides detailed visual diffs, even for nested keys, so you can immediately spot what’s mismatched. This lets you spend more time fixing issues instead of finding the issues.
+* **Relaxed conventions** : Jest is not strict on the test suite syntax used, but rather does its best to optimize productivity instead of strict conventions. Whether one writes test(), or a nested describe() with test(), or use it(), jest will run the test suite.
 ---
 
 ## Testing Strategy 
