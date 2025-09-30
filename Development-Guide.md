@@ -4,29 +4,24 @@ This guide explains how to set up a **development environment** for the Event Pl
 
 ## 1. Development Database
 
-### Using Firebase Firestore
-1. **Create a Firebase Project**
-   - Go to [Firebase Console](https://console.firebase.google.com/)
-   - Click **Add Project** → Enter a project name → Create
+### Using Supabase
+1. **Create a Supabase Project**
+   - Go to [Supabase Dashboard](https://supabase.com/dashboard)
+   - Click **New Project** → Enter project details → Create
 
-2. **Create Firestore Database**
-   - In Firebase Console, select **Firestore Database**
-   - Choose **Start in Test Mode** (for development)
-   - Select a location
+2. **Setup the Development Database**
+   - During project creation, Supabase automatically provisions a **PostgreSQL database**
+   - You can manage schema, tables, and data in the **Table Editor** or via **SQL editor** in the dashboard
 
 3. **Connect Your App to the Development Database**
 ```
-import { initializeApp } from "firebase/app";
-import { getFirestore } from "firebase/firestore";
+import { createClient } from "@supabase/supabase-js";
 
-const firebaseConfig = {
-  apiKey: "YOUR_DEV_API_KEY",
-  authDomain: "YOUR_DEV_PROJECT.firebaseapp.com",
-  projectId: "YOUR_DEV_PROJECT",
-};
+const supabaseUrl = "https://YOUR_PROJECT_ID.supabase.co";
+const supabaseKey = "YOUR_DEV_ANON_KEY";
 
-const app = initializeApp(firebaseConfig);
-const db = getFirestore(app); //Connects the development Firestore
+export const supabase = createClient(supabaseUrl, supabaseKey); // Connects to your Supabase development database
+
 ```
 
 ## 2. Development API
