@@ -4,7 +4,7 @@
 | Framework       | React            | Component-based, large ecosystem, team familiarity.                          |  
 | Styling         | Javascript XML     | Utility-first CSS for rapid UI development.                                   | 
 | Authentication  | Firebase Auth    | Pre-built Google/GitHub login, saves development time.                       |  
-| Database     | Firestore        | NoSQL flexibility, real-time updates for guest/vendor data.                   |  
+| Database     | Supabase        | Built-in authentication, real-time data , auto-generated APIs, file storage                   |  
 
 ## **Tools**  
 | Category        | Tools            | Purpose                                                                       |  
