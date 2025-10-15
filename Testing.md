@@ -47,6 +47,9 @@ Here are the most common commands for running tests locally:
 ```
 
 ---
+## CODECOV 
+[![codecov](https://codecov.io/github/ZaneerahEssop/QUANTIX/graph/badge.svg?token=27W27JSNGD)](https://codecov.io/github/ZaneerahEssop/QUANTIX)
+
 
 ## Writing Tests ✍️
 
@@ -65,8 +68,3 @@ describe('Component', () => {
     expect(screen.getByText('Expected Text')).toBeInTheDocument();
   });
 });
-
----
-##CODECOV 
-[![codecov](https://codecov.io/github/ZaneerahEssop/QUANTIX/graph/badge.svg?token=27W27JSNGD)](https://codecov.io/github/ZaneerahEssop/QUANTIX)
-
