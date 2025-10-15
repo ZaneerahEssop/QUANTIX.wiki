@@ -1,1 +1,0 @@
-[![codecov](https://codecov.io/github/ZaneerahEssop/QUANTIX/graph/badge.svg?token=27W27JSNGD)](https://codecov.io/github/ZaneerahEssop/QUANTIX)
