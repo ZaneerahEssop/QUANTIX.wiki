@@ -2,8 +2,8 @@ Welcome to the QUANTIX wiki!
 # QUANTIX
 
 ##  Event Planning Website
+Event-ually Perfect is a full-stack event planning platform that connects event planners and vendors within a unified digital ecosystem. The system streamlines the event management workflow, promotes real-time collaboration, and centralizes communication and data management. Event-ually Perfect provides an end-to-end solution that enables planners to create and manage events, discover and engage vendors, negotiate and manage contracts, invite and track guests, exchange messages in real-time, find inspiration, and export event-related data and artifacts. Vendors, in turn, can maintain detailed profiles, manage requests, and communicate seamlessly with planners.
 
-A web application that helps users prepare and manage all aspects of an upcoming event, including guest invitations, vendor bookings, and event design. It provides tools for creating guest lists, managing vendors and venues, tracking RSVPs
 
 ## 📚 Wiki Navigation
 * [[Database Schema|Database Documentation]]
@@ -17,20 +17,36 @@ A web application that helps users prepare and manage all aspects of an upcoming
 * [[Third-Party Code Documentation|Third-Party Code Documentation]]
 * [[User Feedback|User Feedback]]
 
-## 🚀 Features
-👥 Guest Management:  
-- Create and manage a guest list  
-- Send invitations  
-- Track RSVPs manually  
+## 🚀 Features📅 
+📅 Event Management & Planning
 
-🏛️ Vendor & Venue Planning:     
-- Add and manage venues, vendors, and booking notes locally   
-- Compare manually entered prices and availability    
+    -Create & Customize: Easily create, edit, and manage all your event details.
+    -Vendor & Task Master: Assign vendors, attach documents, and manage tasks and timelines.
+    -Centralized Record: All event details (schedule, venue, theme) stored in one events collection for data integrity.
 
-📝 Event Blueprint:   
-- Manually input event schedules, sessions, and floorplans      
-- Export plans as downloadable files or printable materials   
-- Export structured data as JSON or CSV (schedule, guest list, and layout)  
+🤝 Vendor & Contract Flow
+
+    -Marketplace Search: Searchable directory with vendor profiles, services, and availability indicators.
+    -Request & Contract: Manage the full lifecycle of planner-to-vendor requests, including contract generation and tracking.
+    -Real-Time Chat: Persistent planner-vendor communication with live updates and unread counts.
+
+👤 User Experience
+
+    -Planner Dashboard: Overview of upcoming events, a dedicated task checklist, and quick navigation.
+    -Vendor Dashboard: Centralized portal for managing booking requests (accept/reject) and viewing accepted events.
+    -Authentication: Role-based access for planners, vendors, and admins using Supabase Auth.
+
+🖼️ Creative & Data Tools
+
+    -Unsplash Integration: Seamlessly search and use high-quality imagery for event design and theme inspiration.
+    -Data Export: Generate CSV/ZIP exports of guests, vendors, and all event artifacts.
+
+💌 Guest Management
+
+    -Guest List Tools: Manage guest lists, track RSVPs, and send invitations.
+    -Invitation Routes: Send invites via Gmail SMTP or simple email routes.
+
+
 
 ## 🔗 Visit our site
 Click [here](https://quantix-frontend.vercel.app/)
@@ -49,4 +65,4 @@ Imaan Saloojee
  -Database: Supabase   
  -Authentication: Google OAuth   
  -CI/CD Pipeline: Github Actions      
- -Testing: Jest 
+ -Testing: Jest > 
