@@ -56,9 +56,191 @@ The central user table managed by Supabase Auth.
 | `updated_at` | TIMESTAMP | DEFAULT NOW() | Last profile update |
 
 **Relationships:**
+- One-to-many with `planners` and `vendors` (profile tables)
+- Referenced by `conversations` and `messages` for chat participants
+
+### 2. **planners** (Event Planner Profiles)
+Extended profile information for event planners.
+
+| Column | Type | Constraints | Description |
+|--------|------|-------------|-------------|
+| `planner_id` | UUID | PRIMARY KEY | Unique planner identifier |
+| `user_id` | UUID | FOREIGN KEY → users(user_id) | Links to auth user |
+| `name` | VARCHAR | NOT NULL | Planner's full name |
+| `contact_number` | VARCHAR | | Phone number |
+| `business_name` | VARCHAR | | Business/company name |
+| `created_at` | TIMESTAMP | DEFAULT NOW() | Profile creation time |
+| `updated_at` | TIMESTAMP | DEFAULT NOW() | Last update time |
+
+**Relationships:**
+- Many-to-one with `users`
+- One-to-many with `events` (planner creates events)
+- One-to-many with `conversations` (planner participates in chats)
+
+### 3. **vendors** (Vendor Profiles)
+Extended profile information for service vendors.
+
+| Column | Type | Constraints | Description |
+|--------|------|-------------|-------------|
+| `vendor_id` | UUID | PRIMARY KEY | Unique vendor identifier |
+| `user_id` | UUID | FOREIGN KEY → users(user_id) | Links to auth user |
+| `name` | VARCHAR | NOT NULL | Contact person's name |
+| `business_name` | VARCHAR | NOT NULL | Business/company name |
+| `service_type` | VARCHAR | | Primary service category |
+| `contact_number` | VARCHAR | | Phone number |
+| `email` | VARCHAR | | Business email |
+| `description` | TEXT | | Service description |
+| `created_at` | TIMESTAMP | DEFAULT NOW() | Profile creation time |
+| `updated_at` | TIMESTAMP | DEFAULT NOW() | Last update time |
+
+**Relationships:**
+- Many-to-one with `users`
+- One-to-many with `vendor_requests` (receives requests)
+- One-to-many with `contracts` (signs contracts)
+- One-to-many with `conversations` (participates in chats)
+- One-to-many with `vendor_services` (offers multiple services)
+
+### 4. **events** (Event Information)
+Core event data created by planners.
+
+| Column | Type | Constraints | Description |
+|--------|------|-------------|-------------|
+| `event_id` | UUID | PRIMARY KEY | Unique event identifier |
+| `planner_id` | UUID | FOREIGN KEY → planners(planner_id) | Event creator |
+| `name` | VARCHAR | NOT NULL | Event name/title |
+| `theme` | JSON | | Event theme (object or string) |
+| `start_time` | TIMESTAMP | NOT NULL | Event start date/time |
+| `end_time` | TIMESTAMP | | Event end date/time |
+| `venue` | VARCHAR | | Event location |
+| `created_at` | TIMESTAMP | DEFAULT NOW() | Event creation time |
+| `updated_at` | TIMESTAMP | DEFAULT NOW() | Last update time |
+
+**Relationships:**
+- Many-to-one with `planners`
+- One-to-many with `guests` (event has guest list)
+- One-to-many with `vendor_requests` (event requests vendors)
+- One-to-many with `contracts` (event has contracts)
+
+### 5. **guests** (Guest Management)
+Guest list and RSVP tracking for events.
+
+| Column | Type | Constraints | Description |
+|--------|------|-------------|-------------|
+| `guest_id` | UUID | PRIMARY KEY | Unique guest identifier |
+| `event_id` | UUID | FOREIGN KEY → events(event_id) | Associated event |
+| `name` | VARCHAR | NOT NULL | Guest's full name |
+| `contact` | VARCHAR | NOT NULL | Email or phone |
+| `rsvp_status` | VARCHAR | DEFAULT 'pending' | Status: 'pending', 'confirmed', 'declined' |
+| `created_at` | TIMESTAMP | DEFAULT NOW() | Guest addition time |
+| `updated_at` | TIMESTAMP | DEFAULT NOW() | Last update time |
+
+**Relationships:**
+- Many-to-one with `events`
+
+### 6. **vendor_requests** (Vendor Request Management)
+Tracks requests between planners and vendors for events.
+
+| Column | Type | Constraints | Description |
+|--------|------|-------------|-------------|
+| `request_id` | UUID | PRIMARY KEY | Unique request identifier |
+| `event_id` | UUID | FOREIGN KEY → events(event_id) | Associated event |
+| `vendor_id` | UUID | FOREIGN KEY → vendors(vendor_id) | Requested vendor |
+| `requester_id` | UUID | FOREIGN KEY → planners(planner_id) | Requesting planner |
+| `status` | VARCHAR | DEFAULT 'pending' | Status: 'pending', 'accepted', 'declined' |
+| `created_at` | TIMESTAMP | DEFAULT NOW() | Request creation time |
+| `updated_at` | TIMESTAMP | DEFAULT NOW() | Last update time |
+
+**Relationships:**
+- Many-to-one with `events`
+- Many-to-one with `vendors`
+- Many-to-one with `planners`
+
+### 7. **contracts** (Contract Management)
+Contract documents and status tracking.
+
+| Column | Type | Constraints | Description |
+|--------|------|-------------|-------------|
+| `contract_id` | UUID | PRIMARY KEY | Unique contract identifier |
+| `event_id` | UUID | FOREIGN KEY → events(event_id) | Associated event |
+| `vendor_id` | UUID | FOREIGN KEY → vendors(vendor_id) | Contracting vendor |
+| `content` | TEXT | | Contract content/terms |
+| `status` | VARCHAR | DEFAULT 'pending_planner_signature' | Status: 'pending_planner_signature', 'pending_vendor_signature', 'signed' |
+| `created_at` | TIMESTAMP | DEFAULT NOW() | Contract creation time |
+| `updated_at` | TIMESTAMP | DEFAULT NOW() | Last update time |
+
+**Relationships:**
+- Many-to-one with `events`
+- Many-to-one with `vendors`
+
+### 8. **conversations** (Chat System)
+Chat sessions between planners and vendors.
+
+| Column | Type | Constraints | Description |
+|--------|------|-------------|-------------|
+| `conversation_id` | UUID | PRIMARY KEY | Unique conversation identifier |
+| `planner_id` | UUID | FOREIGN KEY → planners(planner_id) | Participating planner |
+| `vendor_id` | UUID | FOREIGN KEY → vendors(vendor_id) | Participating vendor |
+| `created_at` | TIMESTAMP | DEFAULT NOW() | Conversation start time |
+| `updated_at` | TIMESTAMP | DEFAULT NOW() | Last update time |
+| `last_message_at` | TIMESTAMP | DEFAULT NOW() | Last message timestamp |
+| `is_active` | BOOLEAN | DEFAULT true | Conversation status |
+
+**Relationships:**
+- Many-to-one with `planners`
+- Many-to-one with `vendors`
+- One-to-many with `messages`
+
+### 9. **messages** (Chat Messages)
+Individual messages within conversations.
+
+| Column | Type | Constraints | Description |
+|--------|------|-------------|-------------|
+| `message_id` | UUID | PRIMARY KEY | Unique message identifier |
+| `conversation_id` | UUID | FOREIGN KEY → conversations(conversation_id) | Parent conversation |
+| `sender_id` | UUID | FOREIGN KEY → users(user_id) | Message sender |
+| `message_text` | TEXT | NOT NULL | Message content (censored) |
+| `message_type` | VARCHAR | DEFAULT 'text' | Type: 'text', 'image', 'file', 'system' |
+| `is_read` | BOOLEAN | DEFAULT false | Read status |
+| `created_at` | TIMESTAMP | DEFAULT NOW() | Message timestamp |
+| `updated_at` | TIMESTAMP | DEFAULT NOW() | Last update time |
+
+**Relationships:**
+- Many-to-one with `conversations`
+- Many-to-one with `users` (sender)
+
+### 10. **vendor_services** (Vendor Service Types)
+Multiple service types offered by vendors.
+
+| Column | Type | Constraints | Description |
+|--------|------|-------------|-------------|
+| `service_id` | UUID | PRIMARY KEY | Unique service identifier |
+| `vendor_id` | UUID | FOREIGN KEY → vendors(vendor_id) | Service provider |
+| `service_type` | VARCHAR | NOT NULL | Service category |
+| `created_at` | TIMESTAMP | DEFAULT NOW() | Service addition time |
+
+**Relationships:**
+- Many-to-one with `vendors`
 
 
 
+### Data Flow Architecture
+
+```mermaid
+graph TD
+    A[User Authentication] --> B[Supabase Auth]
+    B --> C[Profile Creation]
+    C --> D[Event Management]
+    D --> E[Vendor Requests]
+    E --> F[Contract Management]
+    D --> G[Guest Management]
+    D --> H[Chat System]
+    H --> I[Message Moderation]
+    I --> J[Real-time Updates]
+    
+    K[External APIs] --> L[Unsplash Photos]
+    K --> M[Email Service]
+    K --> N[Profanity Filter]
+```
 
 
 
