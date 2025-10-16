@@ -593,4 +593,3 @@ cd frontend && npm run build
 cd ../Backend && npm run build
 ```
 
-This development guide provides everything needed to set up, develop, test, and maintain the QUANTIX Event Planning Platform. Follow these steps to create a robust development environment and contribute effectively to the project.
