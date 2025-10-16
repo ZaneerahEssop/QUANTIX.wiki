@@ -73,7 +73,6 @@ The live sessions provided crucial context to the questionnaire data, revealing 
 
 **Powerful Evidence for Change:**
 * **The confusion around the "Save Changes" button led to an immediate UI redesign proposal.** The original button was small and located at the bottom of a scrolling section. The new design places a larger, fixed "Save" button in the header of the edit page, making it constantly visible.
-*(Placeholder for before-and-after screenshots of the UI change)*
 
 ---
 
