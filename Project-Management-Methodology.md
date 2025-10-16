@@ -41,8 +41,8 @@ The QUANTIX Event Planning Platform follows **Scrum methodology** with 2-4 week 
 ### **Role Assignments & Specializations**
 
 #### **Frontend Development**
-- **Primary:** Raeesa, Imaan
-- **Secondary:** Zaneerah, Ammaarah
+- **Primary:** Raeesa, Tariro, Karabo
+- **Secondary:** Zaneerah, Imaan
 - **Responsibilities:**
   - React component development
   - User interface implementation
@@ -50,8 +50,8 @@ The QUANTIX Event Planning Platform follows **Scrum methodology** with 2-4 week 
   - Responsive design implementation
 
 #### **Backend Development**
-- **Primary:** Tariro, Karabo
-- **Secondary:** Zaneerah, Ammaarah
+- **Primary:** Imaan ,Ammaarah 
+- **Secondary:** Zaneerah, 
 - **Responsibilities:**
   - API endpoint development
   - Database integration
@@ -59,7 +59,7 @@ The QUANTIX Event Planning Platform follows **Scrum methodology** with 2-4 week 
   - Backend testing and optimization
 
 #### **Full-Stack Development**
-- **Primary:** Zaneerah, Ammaarah
+- **Primary:** Zaneerah, Ammaarah, Imaan
 - **Responsibilities:**
   - End-to-end feature implementation
   - Integration between frontend and backend
@@ -67,7 +67,7 @@ The QUANTIX Event Planning Platform follows **Scrum methodology** with 2-4 week 
   - Performance optimization
 
 #### **Testing & Quality Assurance**
-- **Primary:** Imaan, Raeesa
+- **Primary:** Karabo, Raeesa
 - **Secondary:** All team members
 - **Responsibilities:**
   - Manual testing of new features
@@ -76,10 +76,10 @@ The QUANTIX Event Planning Platform follows **Scrum methodology** with 2-4 week 
   - Test case development
 
 #### **Documentation & DevOps**
-- **Primary:** Zaneerah, Tariro
+- **Primary:** Karabo, Tariro
+- **Secondary:** All team members
 - **Responsibilities:**
   - Technical documentation
-  - Deployment processes
   - Environment setup
   - Code review processes
 
@@ -116,8 +116,8 @@ The QUANTIX Event Planning Platform follows **Scrum methodology** with 2-4 week 
 - **Key Deliverables:**
   - Real-time chat system
   - Contract management
-  - Unsplash photo integration
   - Export functionality
+  - Database swap over
 
 #### **Sprint 4: Polish & Deployment**
 - **Duration:** September 30 - October 19, 2024 (3 weeks)
@@ -126,6 +126,7 @@ The QUANTIX Event Planning Platform follows **Scrum methodology** with 2-4 week 
   - Bug fixes and improvements
   - Performance optimization
   - Production deployment
+  - Unsplash photo integration
   - Final documentation
 
 ## 📅 Sprint Events & Ceremonies
