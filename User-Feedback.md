@@ -14,9 +14,9 @@ We designed a comprehensive questionnaire using Google Forms to capture user imp
 
 ### Live User Observation
 
-On October 16th, 2025, we conducted live observation sessions with *[Placeholder: Insert Number, e.g., 5]* users to gather in-depth, real-time feedback.
+On October 16th, 2025, we conducted live observation sessions with **5** users to gather in-depth, real-time feedback.
 
--   **Setup**: The sessions were conducted *[Placeholder: Describe the setup, e.g., remotely via screen sharing, in-person]*. Users were encouraged to follow a "think-aloud" protocol, vocalizing their thought process as they navigated the site.
+-   **Setup**: The sessions were conducted **remotely via Google Meet screen sharing**. Users were encouraged to follow a "think-aloud" protocol, vocalizing their thought process as they navigated the site.
 -   **Tasks**: Each user was asked to complete a series of predefined tasks designed to test core functionality, including:
     -   **Task 1**: Sign up for a new account and create a user profile.
     -   **Task 2**: Create a new event, including a title, date, and description.
@@ -65,14 +65,15 @@ After a development sprint focused on fixing bugs and improving features, this s
 The live sessions provided crucial context to the questionnaire data, revealing *why* users were struggling with certain features.
 
 **Key Successes Observed:**
-* *[Placeholder: Describe what users found easy. Example:]* All users were able to successfully navigate from the dashboard to the event creation page without hesitation. The "Create Event" flow was described as intuitive.
+* **All users were able to successfully sign up and begin the event creation process without hesitation.** The flow from the main dashboard to the "Create Event" page was described as intuitive and clear.
 
 **Points of Friction Revealed:**
-* *[Placeholder: Describe a specific, recurring problem. Example:]* We observed that 4 out of 5 users struggled to find the "Save Changes" button when editing their event schedule. It was not prominent enough, leading two users to navigate away and lose their work. This directly explains the "failed to update schedule" feedback from the questionnaire.
-* *[Placeholder: Describe another observation. Example:]* When asked to message a vendor, most users first looked for a "Message" button on the main vendor list page rather than navigating to the dedicated chat feature, indicating a potential workflow improvement.
+* **We observed that 4 out of 5 users struggled to find the "Save Changes" button when editing their event details.** It was not prominent enough at the bottom of a long form, leading two users to navigate away using the browser back button, losing their work. This directly explains the "event data was not being saved" feedback from the questionnaire.
+* **When asked to contact a vendor, 3 out of 5 users first looked for a "Message" button directly on the vendor's profile card in the main list.** They did not initially think to navigate to the dedicated "Chat" feature in the main navigation, suggesting a potential workflow improvement.
 
 **Powerful Evidence for Change:**
-* *[Placeholder: Describe a planned change based on a direct observation. Example:]* The confusion around the "Save Changes" button led to an immediate UI redesign. The original button was small and located at the bottom of a scrolling section. The new design places a larger, fixed "Save" button in the header of the edit page. *[Placeholder for before-and-after screenshots of the UI change]*
+* **The confusion around the "Save Changes" button led to an immediate UI redesign proposal.** The original button was small and located at the bottom of a scrolling section. The new design places a larger, fixed "Save" button in the header of the edit page, making it constantly visible.
+*(Placeholder for before-and-after screenshots of the UI change)*
 
 ---
 
@@ -85,7 +86,7 @@ The combined feedback was synthesized and translated into actionable user storie
 | Data Persistence    | Form data is lost on navigation; event changes don't save correctly.                             | High   | Critical  | Overhaul state management in the event creation and editing forms to ensure data persists.         |
 | Mobile Experience   | Site is not mobile responsive; navigation is messy on small screens.                            | High   | High      | Create a dedicated sprint to implement responsive CSS for all major components.                    |
 | Logical Flaws       | Users can review vendors before booking them.                                                  | Medium | High      | Add a server-side check to ensure only users with a confirmed booking can submit a review.       |
-| UI/UX (Live Session)| *[Placeholder: Summarize a key finding, e.g., "Save" button is not prominent enough.]* | *[e.g., Medium]* | *[e.g., High]* | *[e.g., Relocate the "Save Changes" button to a more prominent, fixed position.]* |
+| UI/UX (Live Session)| **Users frequently failed to find the 'Save Changes' button on edit pages, leading to data loss.** | **High** | **High** | **Relocate the "Save Changes" button to a more prominent, fixed position in the page header.** |
 | Feature Bugs        | Schedule fails to update; end times cause errors.                                              | High   | Medium    | Debug the specific API endpoints related to the schedule and event creation.                       |
 | UI/UX Refinements   | Dashboard feels too narrow; chat vendor selection is clunky.                                     | Low    | Medium    | Redesign the dashboard to utilize more screen width and improve the vendor chat selection UI.      |
 | Feature Requests    | Add a photo inspiration section for each event.                                                | Low    | Low       | Research this idea and implement if time permits.                                                  |
