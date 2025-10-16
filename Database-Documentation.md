@@ -26,31 +26,6 @@ Our data is organized into several top-level collections, each containing docume
 
 
 1. users - Authentication & Base Data
-<html><body>
-<!--StartFragment--><html><head><style type="text/css">br {mso-data-placement:same-cell;}</style></head><body>
-Column | Type | Constraints | Description
--- | -- | -- | --
-user_id | UUID | PK | Unique user identifier
-email | VARCHAR | UNIQUE, NOT NULL | User email
-user_role | VARCHAR | NOT NULL | planner or vendor
-created_at | TIMESTAMP | Default NOW() | Creation time
-updated_at | TIMESTAMP | Default NOW() | Last update
-
-</body></html><!--EndFragment-->
-</body>
-</html>
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 <img width="2000" height="1000" alt="Untitled diagram _ Mermaid Chart-2025-09-02-094451" src="https://github.com/user-attachments/assets/e6eb5112-b157-4052-b2e2-3c5ef8081a2d" />
@@ -67,6 +42,25 @@ Access to data is controlled by Supabase Security Rules. These rules leverage Go
 
 
 
+## 📊 Core Tables
+
+### 1. **users** (Authentication & Base User Data)
+The central user table managed by Supabase Auth.
+
+| Column | Type | Constraints | Description |
+|--------|------|-------------|-------------|
+| `user_id` | UUID | PRIMARY KEY | Unique user identifier |
+| `email` | VARCHAR | UNIQUE, NOT NULL | User's email address |
+| `user_role` | VARCHAR | NOT NULL | Role: 'planner' or 'vendor' |
+| `created_at` | TIMESTAMP | DEFAULT NOW() | Account creation time |
+| `updated_at` | TIMESTAMP | DEFAULT NOW() | Last profile update |
+
+**Relationships:**
+
+
+
+
+
 
 
 #### Data Flow
@@ -74,6 +68,12 @@ Access to data is controlled by Supabase Security Rules. These rules leverage Go
 - **Data Storage:** All application data is stored and managed within Firestore collections.
 - **Real-time Updates:** The application uses Firestore listeners to update the UI in real-time when database changes occur.
 - **Offline Support:** Firestore's SDK automatically caches data locally, allowing the app to function offline and sync changes upon reconnection.
+
+### Authentication Flow
+1. **User Registration/Login**: Handled by Supabase Auth
+2. **Profile Creation**: Users create planner or vendor profiles
+3. **Data Access**: RLS policies ensure users only see their own data
+4. **Real-time Updates**: Supabase subscriptions respect RLS policies
 
 #### Performance Considerations
 - **Automatic Indexing:** Firestore automatically creates indexes for most queries to ensure high performance.
