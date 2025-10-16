@@ -14,9 +14,9 @@ We designed a comprehensive questionnaire using Google Forms to capture user imp
 
 ### Live User Observation
 
-On October 16th, 2025, we conducted live observation sessions with **5** users to gather in-depth, real-time feedback.
+On October 9th, 2025, we conducted live observation sessions with **5** users to gather in-depth, real-time feedback.
 
--   **Setup**: The sessions were conducted **remotely via Google Meet screen sharing**. Users were encouraged to follow a "think-aloud" protocol, vocalizing their thought process as they navigated the site.
+-   **Setup**: The sessions were conducted in person. Users were encouraged to follow a "think-aloud" protocol, vocalizing their thought process as they navigated the site.
 -   **Tasks**: Each user was asked to complete a series of predefined tasks designed to test core functionality, including:
     -   **Task 1**: Sign up for a new account and create a user profile.
     -   **Task 2**: Create a new event, including a title, date, and description.
