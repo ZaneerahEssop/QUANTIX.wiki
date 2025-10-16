@@ -1,4 +1,4 @@
-## User Feedback Procedure
+# User Feedback Procedure
 
 To gather qualitative data on the website's usability and overall user experience, we implemented a two-phase feedback procedure involving online questionnaires and live user observation sessions.
 
@@ -26,7 +26,7 @@ On October 16th, 2025, we conducted live observation sessions with *[Placeholder
 
 ---
 
-## User Feedback Analysis and Review
+# User Feedback Analysis and Review
 
 The feedback gathered was instrumental in guiding our development priorities. By analyzing responses from both questionnaires and live observations, we were able to measure the impact of our changes and continuously refine the user experience.
 
