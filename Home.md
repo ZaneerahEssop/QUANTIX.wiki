@@ -12,8 +12,9 @@ A web application that helps users prepare and manage all aspects of an upcoming
 * [[Development plan|Roadmap]]
 * [[Technology Stack|Technology Stack]]
 * [[Full database schema|Database Documentation]]
-* [[Documenting third party code|Third-Party Code Documentation]]
 * [[Code testing|Testing]]
+* [[Documenting third party code|Third-Party Code Documentation]]
+* [[User Feedback|User Feedback]]
 
 ## 🚀 Features
 👥 Guest Management:  
