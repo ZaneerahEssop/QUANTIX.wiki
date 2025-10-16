@@ -89,7 +89,7 @@ The combined feedback was synthesized and translated into actionable user storie
 | UI/UX (Live Session)| **Users frequently failed to find the 'Save Changes' button on edit pages, leading to data loss.** | **High** | **High** | **Relocate the "Save Changes" button to a more prominent, fixed position in the page header.** |
 | Feature Bugs        | Schedule fails to update; end times cause errors.                                              | High   | Medium    | Debug the specific API endpoints related to the schedule and event creation.                       |
 | UI/UX Refinements   | Dashboard feels too narrow; chat vendor selection is clunky.                                     | Low    | Medium    | Redesign the dashboard to utilize more screen width and improve the vendor chat selection UI.      |
-| Feature Requests    | Add a photo inspiration section for each event.                                                | Low    | Low       | Research this idea and implement if time permits.                                                  |
+| Feature Requests    | Add in maps and live location integration                                               | Low    | Low       | Research this idea and implement if time permits.                                                  |
 
 ## Appendix A: User Feedback Questionnaire
 
