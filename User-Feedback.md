@@ -89,3 +89,10 @@ The combined feedback was synthesized and translated into actionable user storie
 | Feature Bugs        | Schedule fails to update; end times cause errors.                                              | High   | Medium    | Debug the specific API endpoints related to the schedule and event creation.                       |
 | UI/UX Refinements   | Dashboard feels too narrow; chat vendor selection is clunky.                                     | Low    | Medium    | Redesign the dashboard to utilize more screen width and improve the vendor chat selection UI.      |
 | Feature Requests    | Add a photo inspiration section for each event.                                                | Low    | Low       | Research this idea and implement if time permits.                                                  |
+
+## Appendix A: User Feedback Questionnaire
+
+The full questionnaire and raw, anonymized user responses can be viewed at the links below.
+
+* **[Questionnaire Form (Google Forms)](https://docs.google.com/forms/d/e/1FAIpQLSdVfd0FDvhBPA2jyjaUC45E8p9Yvy7NluFjhMeIOdr7l_ONeQ/viewform?usp=sharing&ouid=102017422758134553562)**
+* **[Full Response Data (Google Sheets)](https://docs.google.com/spreadsheets/d/1DK1msumzSioPYymO2rZV0BsnayMby--yuate8WwAbi0/edit?usp=sharing)**
