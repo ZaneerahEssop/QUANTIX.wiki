@@ -24,6 +24,35 @@ Admin Dashboard — Includes SQL editor, backups, and performance tools
 Our data is organized into several top-level collections, each containing documents that represent a specific entity.
 
 
+
+1. users - Authentication & Base Data
+<html><body>
+<!--StartFragment--><html><head><style type="text/css">br {mso-data-placement:same-cell;}</style></head><body>
+Column | Type | Constraints | Description
+-- | -- | -- | --
+user_id | UUID | PK | Unique user identifier
+email | VARCHAR | UNIQUE, NOT NULL | User email
+user_role | VARCHAR | NOT NULL | planner or vendor
+created_at | TIMESTAMP | Default NOW() | Creation time
+updated_at | TIMESTAMP | Default NOW() | Last update
+
+</body></html><!--EndFragment-->
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <img width="2000" height="1000" alt="Untitled diagram _ Mermaid Chart-2025-09-02-094451" src="https://github.com/user-attachments/assets/e6eb5112-b157-4052-b2e2-3c5ef8081a2d" />
 
 
