@@ -58,7 +58,7 @@ After a development sprint focused on fixing bugs and improving features, this s
 **New and More Nuanced Issues Identified:**
 * **Data Persistence**: This was the most significant new theme. Multiple users reported losing data. For example, one user noted that when they used the browser's back button, "all the things I filled in the form are erased". Others found their event data was "not being saved" or that the event date was "not updating even after saving changes".
 * **Mobile Responsiveness**: Two users explicitly stated the site was "Not mobile responsive" and that they were unable to scroll on a mobile device.
-* **Logical Flaws**: A critical issue was discovered where a user "was able to rate a vendor prior to booking with them", which could lead to misuse.
+* **Logical Flaws**: A user noted that they were "able to rate a vendor prior to booking with them", which could potentially lead to misuse.
 * **Specific UI/UX Frustrations**: As users engaged more, their feedback became more detailed. One user found the dashboard content area "way too narrow", while another suggested improving the mobile navigation bar, which looked "messy".
 
 ### Live Observation Session Analysis
@@ -81,15 +81,15 @@ The live sessions provided crucial context to the questionnaire data, revealing 
 
 The combined feedback was synthesized and translated into actionable user stories for our product backlog.
 
-| Issue Category      | Key Feedback                                                                                   | Impact | Priority  | Action Item                                                                                        |
-| ------------------- | ---------------------------------------------------------------------------------------------- | ------ | --------- | -------------------------------------------------------------------------------------------------- |
-| Data Persistence    | Form data is lost on navigation; event changes don't save correctly.                             | High   | Critical  | Overhaul state management in the event creation and editing forms to ensure data persists.         |
-| Mobile Experience   | Site is not mobile responsive; navigation is messy on small screens.                            | High   | High      | Create a dedicated sprint to implement responsive CSS for all major components.                    |
-| Logical Flaws       | Users can review vendors before booking them.                                                  | Medium | High      | Add a server-side check to ensure only users with a confirmed booking can submit a review.       |
+| Issue Category      | Key Feedback                                                                                   | Impact | Priority    | Action Item                                                                                        |
+| ------------------- | ---------------------------------------------------------------------------------------------- | ------ | ----------- | -------------------------------------------------------------------------------------------------- |
+| Data Persistence    | Form data is lost on navigation; event changes don't save correctly.                           | High   | Critical    | Overhaul state management in the event creation and editing forms to ensure data persists.         |
+| Mobile Experience   | Site is not mobile responsive; navigation is messy on small screens.                            | High   | High        | Create a dedicated sprint to implement responsive CSS for all major components.                      |
 | UI/UX (Live Session)| **Users frequently failed to find the 'Save Changes' button on edit pages, leading to data loss.** | **High** | **High** | **Relocate the "Save Changes" button to a more prominent, fixed position in the page header.** |
-| Feature Bugs        | Schedule fails to update; end times cause errors.                                              | High   | Medium    | Debug the specific API endpoints related to the schedule and event creation.                       |
-| UI/UX Refinements   | Dashboard feels too narrow; chat vendor selection is clunky.                                     | Low    | Medium    | Redesign the dashboard to utilize more screen width and improve the vendor chat selection UI.      |
-| Feature Requests    | Add in maps and live location integration                                                      | Low    | Low       | Research this idea and implement if time permits.                                                  |
+| Feature Bugs        | Schedule fails to update; end times cause errors.                                              | High   | Medium      | Debug the specific API endpoints related to the schedule and event creation.                       |
+| UI/UX Refinements   | Dashboard feels too narrow; chat vendor selection is clunky.                                     | Low    | Medium      | Redesign the dashboard to utilize more screen width and improve the vendor chat selection UI.        |
+| Logical Flaws       | Users can review vendors before booking them.                                                  | Low    | Low-Medium  | Monitor review system for abuse. Defer implementing a pre-booking check for now.                   |
+| Feature Requests    | Add in maps and live location integration                                                        | Low    | Low         | Research this idea and implement if time permits.                                                  |
 
 ### Feedback Implementation Summary
 
@@ -98,9 +98,9 @@ Based on the analysis, we implemented solutions for the highest priority issues 
 #### Implemented Changes:
 * **Critical Fixes**: Addressed major bugs, including the loss of form data on navigation (data persistence), schedule update failures, and a complete overhaul to make the site fully mobile-responsive.
 * **UI/UX Improvements**: Relocated the "Save Changes" button to a fixed header for high visibility and widened the main dashboard layout to feel less cramped.
-* **Logical Flaws**: Implemented a server-side check to prevent users from reviewing a vendor before a booking is completed, ensuring the integrity of the review system.
 
 #### Deferred Items:
+* **Pre-Booking Review Check**: We have decided not to implement a check that prevents users from reviewing a vendor before a booking is completed. Many services allow reviews without prior use, so we are initially trusting users not to abuse the system. This will be monitored, and the feature is considered a low-to-medium priority for future implementation.
 * **Chat UI Refinements**: While feedback noted the chat's vendor selection was "clunky," an internal review determined the current functionality was acceptable for this version.
 * **Map & Location Integration**: This feature request was added to the future product backlog but was deferred from the current scope due to its high complexity and time constraints.
 
