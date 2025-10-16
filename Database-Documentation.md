@@ -9,14 +9,14 @@ It provides an ideal backend foundation for a modern event management platform.
 
 ✅ Key Advantages
 
-PostgreSQL Foundation — ACID-compliant, relational, and reliable
-Real-time Subscriptions — Live updates for chats and dashboards
-Row Level Security (RLS) — Fine-grained access control per user
-Authentication Integration — Built-in user management via Supabase Auth
-Auto-generated APIs — REST & GraphQL APIs from schema
-Edge Functions — For serverless business logic
-Storage — Built-in file storage for contracts and media
-Admin Dashboard — Includes SQL editor, backups, and performance tools
+PostgreSQL Foundation — ACID-compliant, relational, and reliable\
+Real-time Subscriptions — Live updates for chats and dashboards\
+Row Level Security (RLS) — Fine-grained access control per user\
+Authentication Integration — Built-in user management via Supabase Auth\
+Auto-generated APIs — REST & GraphQL APIs from schema\
+Edge Functions — For serverless business logic\
+Storage — Built-in file storage for contracts and media\
+Admin Dashboard — Includes SQL editor, backups, and performance tools\
 
 ---
 
