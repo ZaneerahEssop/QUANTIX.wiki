@@ -22,6 +22,7 @@ On October 9th, 2025, we conducted live observation sessions with **5** users to
     -   **Task 2**: Create a new event, including a title, date, and description.
     -   **Task 3**: Find a photography vendor and add them to the event.
     -   **Task 4**: Add three items to the event's to-do list.
+    -   **Task 5**: Find and message a vendor
 -   **Data Collection**: We collected qualitative data by noting points of confusion, hesitation, user errors, and direct quotes. We also measured task completion success rates.
 
 ---
