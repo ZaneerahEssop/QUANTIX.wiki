@@ -9,6 +9,7 @@ A web application that helps users prepare and manage all aspects of an upcoming
 * [[Database Schema|Database Documentation]]
 * [[Development Setup|Development Guide]]
 * [[Github Guide|Git Methodology]]
+* [[Security Audits|NPM Security Audit]]
 * [[Project Management Guide|Project Management Methodology]]
 * [[Development Plan|Roadmap]]
 * [[Technology Stack|Technology Stack]]
