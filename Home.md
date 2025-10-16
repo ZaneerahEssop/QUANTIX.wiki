@@ -6,14 +6,14 @@ Welcome to the QUANTIX wiki!
 A web application that helps users prepare and manage all aspects of an upcoming event, including guest invitations, vendor bookings, and event design. It provides tools for creating guest lists, managing vendors and venues, tracking RSVPs
 
 ## 📚 Wiki Navigation
-* [[Setup of development environment|Development Guide]]
-* [[Guide on using github|Git Methodology]]
-* [[Guide on project managing|Project Management Methodology]]
-* [[Development plan|Roadmap]]
+* [[Database Schema|Database Documentation]]
+* [[Development Setup|Development Guide]]
+* [[Github Guide|Git Methodology]]
+* [[Project Management Guide|Project Management Methodology]]
+* [[Development Plan|Roadmap]]
 * [[Technology Stack|Technology Stack]]
-* [[Full database schema|Database Documentation]]
 * [[Code testing|Testing]]
-* [[Documenting third party code|Third-Party Code Documentation]]
+* [[Third-Party Code Documentation|Third-Party Code Documentation]]
 * [[User Feedback|User Feedback]]
 
 ## 🚀 Features
@@ -47,5 +47,5 @@ Imaan Saloojee
  -Backend: Supabase   
  -Database: Supabase   
  -Authentication: Google OAuth   
- -CI/CD Pipeline: Github actions      
+ -CI/CD Pipeline: Github Actions      
  -Testing: Jest 
