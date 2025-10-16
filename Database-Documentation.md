@@ -246,39 +246,54 @@ graph TD
 
 
 #### Data Flow
-- **User Authentication:** Handled entirely by Firebase Authentication, which provides the UID used throughout Firestore.
-- **Data Storage:** All application data is stored and managed within Firestore collections.
-- **Real-time Updates:** The application uses Firestore listeners to update the UI in real-time when database changes occur.
-- **Offline Support:** Firestore's SDK automatically caches data locally, allowing the app to function offline and sync changes upon reconnection.
+- **User Authentication:** Handled by Supabase Auth with UID used throughout database
+- **Data Storage:** All application data stored in PostgreSQL tables via Supabase
+- **Real-time Updates:** Supabase subscriptions for live UI updates
+- **Offline Support:** Supabase SDK caching with automatic sync on reconnection
 
 ### Authentication Flow
-1. **User Registration/Login**: Handled by Supabase Auth
-2. **Profile Creation**: Users create planner or vendor profiles
-3. **Data Access**: RLS policies ensure users only see their own data
-4. **Real-time Updates**: Supabase subscriptions respect RLS policies
+1. **User Registration/Login:** Handled by Supabase Auth
+2. **Profile Creation:** Users create planner or vendor profiles
+3. **Data Access:** RLS policies ensure users only see their own data
+4. **Real-time Updates:** Supabase subscriptions respect RLS policies
 
 #### Performance Considerations
-- **Automatic Indexing:** Firestore automatically creates indexes for most queries to ensure high performance.
-- **Data Denormalization:** Data is intentionally denormalized in some areas (e.g., storing user names on event documents) to optimize for fast read operations.
-- **Batch Writes:** Atomic operations are performed using batch writes to ensure data integrity.
-- **Pagination:** Large datasets are loaded using pagination to reduce initial load times and conserve resources.
+- **Manual Indexing**: PostgreSQL requires explicit index creation for optimal query performance
+- **Data Denormalization**: Storing planner/vendor names in conversation queries for fast reads
+- **Transaction Support**: PostgreSQL transactions for atomic operations
+- **Pagination**: LIMIT/OFFSET pagination for large datasets
 
 
 ---
 
-###🛠️ Maintenance & Development
-🔁 Backups
+## 🛠️ Database Maintenance
 
-   Automated daily Supabase backups
-   Point-in-time recovery (Pro plans)
+### Backup Strategy
+- **Automated Backups**: Supabase handles daily backups
+- **Point-in-time Recovery**: Available for Pro plans
+- **Export Options**: Manual exports via Supabase dashboard
 
-🧩 Schema Evolution
+### Monitoring & Alerts
+- **Query Performance**: Supabase dashboard shows slow queries
+- **Connection Monitoring**: Real-time connection metrics
+- **Error Tracking**: Database errors logged and monitored
 
-   Versioned SQL migrations
-   Git-based schema tracking
-   Rollback via backups
+### Schema Evolution
+- **Migration Strategy**: SQL migrations via Supabase SQL editor
+- **Version Control**: Schema changes tracked in git
+- **Rollback Plans**: Backup restoration procedures
 
-🧪 Testing
+---
 
-   Unit, Integration, and Database tests
-   Performance testing for query efficiency
+## 🔧 Development & Testing
+
+### Local Development
+- **Supabase CLI**: Local development with Docker
+- **Seed Data**: Test data for development
+- **Schema Sync**: Local schema matches production
+
+### Testing Strategy
+- **Unit Tests**: Individual function testing
+- **Integration Tests**: API endpoint testing
+- **Database Tests**: Data integrity validation
+- **Performance Tests**: Query optimization validation
