@@ -15,7 +15,7 @@ Our team maintained a continuous, adaptable, and quality-focused testing process
 
 ## Testing Framework and Tools
 
-Our testing framework is an essential part of our overall development process and quality assurance strategy . We selected Jest as our primary testing framework and test runner for its comprehensive features and developer-friendly design, which aligns with our project’s need for reliability and efficiency. 
+Our testing framework is an essential part of our overall development process and quality assurance strategy . We selected **Jest** as our primary testing framework and test runner for its comprehensive features and developer-friendly design, which aligns with our project’s need for reliability and efficiency. 
 
 ### The following are the key factors that influenced our choice:
 
