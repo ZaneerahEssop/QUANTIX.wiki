@@ -1,35 +1,206 @@
 # Testing Documentation
 
-## Overview & Why Jest
+## Testing Methodology 
+To ensure continuous quality assurance, our team opted to follow the **Agile testing methodology**. This approach integrated testing into every development sprint, enabling continuous feedback and the prompt resolution of issues as they arose. 
+The primary technique we employed was **Exploratory**
+**Testing** , which is a technique where  testers are free to explore the software as they see fit, without following predefined test scripts. This method helps uncover unknown risks and bugs by allowing testers to test the software in creative and flexible ways.
 
-Our testing strategy is a key part of our development process. We've chosen **Jest** as our primary test runner for several reasons:
+### Why we chose Agile testing:
+* Continuous testing: Testing is performed concurrently with the development stage. It guarantees the completion of the features added during that iteration. No testing is postponed until a later stage.
+* Clean Code:  The identified issues are resolved in the same iteration. This guarantees clean code throughout the whole development process. 
+* Simplistic Approach: Agile testers focus on executing only the necessary tests while ensuring critical functionality is covered. This results in a lean, high-value product that meets user needs efficiently.
+
+Our team maintained a continuous, adaptable, and quality-focused testing process by embracing the Agile methodology and applying exploratory testing techniques. In addition to improving tester-developer communication, this strategy made sure that flaws were found and fixed quickly, resulting in a software product that is more stable and dependable.
+
+
+## Testing Framework and Tools
+
+Our testing framework is an essential part of our overall development process and quality assurance strategy . We selected Jest as our primary testing framework and test runner for its comprehensive features and developer-friendly design, which aligns with our project’s need for reliability and efficiency. 
+
+### The following are the key factors that influenced our choice:
 
 * **Speed**: Parallel test execution and intelligent caching makes Jest fast even on large projects.
-* **Ease of Use**: It provides a simple API and zero-config setup for most projects.
-* **Built-in Assertions**: Jest comes with a set of built-in assertion functions that allow you to test different conditions in your code. These assertions include expect, which is used to make assertions about your code's behaviour.
-* **Asynchronous Testing** : Jest provides tools for testing asynchronous code, including support for promises and async/await syntax. This makes it easy to test functions that involve asynchronous operations.
-* **Visual Diff and Effective Verbosity** : When tests fail you want to know exactly what went wrong fast. Jest highlights the file, line number, and exact code causing the failure, complete with syntax colouring and arrows pointing to the issue. When comparing objects, Jest provides detailed visual diffs, even for nested keys, so you can immediately spot what’s mismatched. This lets you spend more time fixing issues instead of finding the issues.
-* **Relaxed conventions** : Jest is not strict on the test suite syntax used, but rather does its best to optimize productivity instead of strict conventions. Whether one writes test(), or a nested describe() with test(), or use it(), jest will run the test suite.
+* **Comprehensive API**: Jest provides a simple yet powerful API with built-in assertions that allow you to test different conditions in your code. These assertions include  the ‘expect’ function which allows for clear behavioural assertions.
+* **Asynchronous Testing**: Jest provides tools for testing asynchronous code, including support for promises and async/await syntax ensuring our application's async logic is robust.
+* **Visual Diff and Effective Verbosity**: When tests fail you want to know exactly what went wrong fast. Jest delivers highly detailed and visually formatted error messages. It highlights the precise file, line number, and code with syntax coloring, and provides visual diffs for objects. This lets you spend more time fixing issues instead of finding the issues. 
+* **Relaxed conventions**: The framework is not overly prescriptive in its syntax, accommodating various testing styles (e.g. test( ), it( ), nested describe( ) blocks) without sacrificing functionality, thus optimizing productivity instead of strict conventions.
+
+## Automated Testing Procedure
+Our automated testing strategy employed a multi-layered approach, integrating both unit and integration tests to verify the correctness of individual code units and their interactions. This ensured software robustness from the earliest stages of development.
+
+Our process followed a structured, cyclic process integrated directly into our development workflow, consisting of the following key phases:
+
+1. Test Planning: Identification of key functionalities and components that require automated testing for each new feature implemented.
+2. Test Case Design:  Write automated test cases using Jest, covering scenarios on both unit level and integration level. We created comprehensive test cases that addressed a variety of scenarios, such as normal operation, edge cases and possible error conditions.
+3. Test Execution:  Developers ran test suites locally before pushing any new code or changes. Additionally, tests were executed automatically with every code commit through our Github Actions CI/CD Pipeline. This provided immediate feedback on  the stability of the codebase.
+4. Result Analysis:  Review test reports generated by Jest to identify any failed test cases and diagnose issues. 
+5. Maintenance: Update or refactor test scripts whenever code changes were made to ensure continued accuracy of test coverage.
+
+## Testing Techniques Employed
+### 1. Integration Tests and Component Rendering
+This technique was used to ensure that individual components render correctly and integrate properly with external dependencies, such as Supabase and React Router. These tests verify that UI elements are present and that components initialize with the correct default state.
+
+### Testing Approach:
+* Rendered components inside a Memory Router to simulate routing.
+* Used Jest mocks to replace Supabase client methods and other external modules to avoid actual API calls.
+* Focused on checking the DOM structure, default values, and presence of buttons, inputs, and interactive elements.
+
+### Examples of Tested Units:
+1. Default Component Rendering \
+**Purpose:** Ensure components initialize with correct elements and structure.\
+**Test Cases:** \
+ Key headings, labels, and icons render correctly.\ 
+ Default values for inputs or placeholders appear as expected.\
+Profile picture placeholder displays correctly when no file is uploaded.
+
+
+2. Conditional Rendering \
+**Purpose:** Ensure category- or role-specific elements render dynamically. \
+**Test Cases:** \
+Venue-related elements appear only when the category is set to venue. \
+Staff-specific or dashboard elements render correctly for different roles.
+
+### 2. Validation & Error Handling Tests
+Our team used this technique to focus on validating that components handle invalid inputs and edge cases properly and display appropriate warnings or error messages.
+
+### Testing Approach:
+* Simulated user input and interactions using fireEvent from React Testing Library.
+* Asserted the presence of warning messages or error indicators when validation rules fail.
+* Mocked external dependencies to isolate component behaviour.
+
+### Examples of Tested Units:
+1. Input Validation \
+**Purpose:** Ensure components enforce expect input rules. \
+**Test Cases:** \
+Short or improperly formatted phone triggers an error \
+Required fields left empty trigger appropriate error messages.
+2. External Dependency Error Handling \
+**Purpose:** Ensure components responds gracefully to failed API calls. \
+**Test Cases:** \
+Upload failures from supabase display a proper error message. \
+Failed data submission triggers an error without breaking the component.
+
+### 3. User Interaction Tests
+This section validates how users interact with components, including adding or removing items, updating input values, navigating the app, and dismissing warnings.
+
+### Testing Approach:
+* Simulated clicks, typing, and file selections using React Testing Library.
+* Verified resulting DOM changes, state updates, and navigation calls.
+
+### Examples of Tested Units:
+1. Dynamic Elements Management \
+**Purpose:** Ensure users can dynamically add or remove items. \
+**Test Cases:** \
+Adding additional venue or staff entries updates the DOM correctly. \
+Removing an entry deletes the correct item from the UI. \
+Resetting or clearing elements restores default state. 
+
+2. Media Preview & Upload \
+**Purpose:** Ensure file selections update previews and handle errors. \
+**Test Cases:** \
+Selecting a valid image updates the preview element. \
+Removing or replacing the file resets or updates the preview. \
+Upload errors display a proper message without breaking other interactions. 
+
+3. Navigation & Workflow \
+**Purpose:** Confirm correct navigation after successful actions. \
+**Test Cases:** \
+Completing a valid submission triggers navigation to the expected route. \
+Different roles or categories navigate correctly based on workflow rules. 
+
+
+4. Warning Modal Interaction \
+**Purpose:** Ensure users can dismiss validation warnings. \
+**Test Cases:** \
+Clicking the “OK” button closes the warning modal. \
+Warning modal reappears if invalid data is submitted again.
+
+
+### 4. API CONTROLLER Testing
+Our API controller testing aimed to check the business logic, error handling, and data transformation layers of our backend API endpoints, ensuring that they interact with the database and produce suitable HTTP answers.
+
+### Testing Approach:
+We used mocking techniques to test our API controllers in complete isolation from the database layer. By mocking Supabase client methods and their chained activities, we were able to test the controller's input validation, response formatting, and error handling without relying on actual database connectivity. This approach ensured that test failures were localised to controller-level issues rather than database issues.
+
+Our test cases were designed to cover four primary scenarios:
+* Success Paths: Verifying controllers return correct data with correct HTTP status codes for valid requests.
+* Input Validation: Testing appropriate error responses for any missing or invalid parameters.
+* Data Transformation: Validating that controllers correctly format and return data from database responses.
+* Error Handling: Ensuring graceful handling of  any database errors or unexpected failures.
+
+### Example of Tested API Controllers:
+1. Events Controller (/Backend/Controllers/getEvent.controller.js) \
+**Functions:** getEvents(), getEventById() \
+**Purpose:** Handles event data retrieval for planners and specific event details. \
+**Test Cases:** \
+getEvents() returns 200 status with event list for valid planner_id. \
+getEvents() returns 400 error when planner_id query parameter is missing. \
+getEvents() returns 500 error for database connection failures. 
+2. Database Integration Patterns \
+**Tested Operations:** SELECT queries with filtering, single record retrieval. \
+**Verification Points:** \
+Correct table names are used in Supabase queries (events). \
+Proper filtering conditions are applied (planner_id, event_id). \
+Query chains are built correctly (from → select → eq → order/single). \
+Database responses are properly handled without modification.
+
+### 5. API ROUTE Testing
+The goal of our API route testing was to ensure that HTTP endpoints are appropriately mapped to their associated controller functions, URL parameters are successfully processed, and the routing layer performs as intended without being dependent on controller implementation specifics.
+
+### Testing Approach:
+* Our test cases were designed to cover four primary scenarios
+* Route Mapping: Verifying HTTP endpoints correctly invoke their designated controller functions.
+* Parameter Handling: Testing that URL parameters and query strings are properly routed to controllers.
+* HTTP Method Compliance: Ensuring endpoints respond to correct HTTP methods (GET, POST, PUT, DELETE).
+
+### Example of Tested API Routes:
+1. Events Routes (/Backend/Routes/getEvent.routes.js) \
+**Endpoints:** GET /api/events, GET /api/events/id/:event_id \
+**Purpose:** Handles HTTP routing for event retrieval operations. \
+**Test Cases:** \
+GET /api/events correctly routes to the getEvents controller function. \
+GET /api/events/id/:event_id correctly routes to the getEventById controller function. \
+Route endpoints return 200 status codes for successful routing. \
+URL parameters are properly captured and passed to controllers. \
+Each route invocation calls the corresponding controller exactly once. 
+
+2. Route Parameter Validation \
+**Tested Patterns:** Query parameters, URL path parameters. \
+**Verification Points:** \
+Route paths match expected URL structures. \
+Parameter placeholders (:event_id) work correctly. \
+HTTP methods are properly assigned to each route. \
+Middleware integration points are maintained. \
+
 ---
-
-## Testing Strategy 
-
-We use a multi-layered approach to ensure quality, prioritizing fast, reliable tests. 
-
-* **Unit Tests**: Test individual functions and components in isolation with Jest.
-* **Integration Tests**: Verify interactions between components and services with Jest.
-* **API Tests**: Directly test API endpoints for stability and performance.
-
----
-
+## CODECOV 
+[![codecov](https://codecov.io/github/ZaneerahEssop/QUANTIX/graph/badge.svg?token=27W27JSNGD)](https://codecov.io/github/ZaneerahEssop/QUANTIX)
 ## Running Tests
 
-Here are the most common commands for running tests locally:
+### Installation Steps
+
+* **1.Install Jest**
+```bash
+    npm install --save-dev jest
+```
+
+* **2.React testing library**
+```bash
+    npm install --save-dev @testing-library/react @testing-library/jest-dom
+```
+
+### Here are the most common commands for running tests locally:
 
 * **Run all test**: Run all test files.
 ```bash
     npx jest
 ```
+
+* **Run specific test file**:
+```bash
+    npx jest path/to/testfile.test.js
+```
+
 
 * **Watch Mode**: Run tests in watch mode during development.
 ```bash
@@ -47,17 +218,18 @@ Here are the most common commands for running tests locally:
 ```
 
 ---
-## CODECOV 
-[![codecov](https://codecov.io/github/ZaneerahEssop/QUANTIX/graph/badge.svg?token=27W27JSNGD)](https://codecov.io/github/ZaneerahEssop/QUANTIX)
 
 
-## Writing Tests ✍️
+
+## Writing Tests 
 
 ### File Structure
-* Place  all test files in the `frontend/src/__tests__` folder.
+* All test files for frontend testing are placed in the `frontend/src/__tests__` folder.
+* All test files for backend testing are placed in the `Backend/src/__tests__` folder.
+
 * Name test files with a `.test.js` or `.test.jsx` extension.
 
-### Example Test
+### Example of a Component Test
 ```js
 import { render, screen } from '@testing-library/react';
 import Component from './Component';
