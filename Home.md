@@ -16,6 +16,7 @@ Event-ually Perfect is a full-stack event planning platform that connects event 
 * [[Code testing|Testing]]
 * [[Third-Party Code Documentation|Third-Party Code Documentation]]
 * [[User Feedback|User Feedback]]
+* [[User Guides]]
 
 ## 🚀 Features📅 
 📅 Event Management & Planning
@@ -27,13 +28,13 @@ Event-ually Perfect is a full-stack event planning platform that connects event 
 🤝 Vendor & Contract Flow
 
     -Marketplace Search: Searchable directory with vendor profiles, services, and availability indicators.
-    -Request & Contract: Manage the full lifecycle of planner-to-vendor requests, including contract generation and tracking.
+    -Request & Contract: Manage the full lifecycle of planner-to-vendor requests, including contract generation, rating system, and tracking.
     -Real-Time Chat: Persistent planner-vendor communication with live updates and unread counts.
 
 👤 User Experience
 
-    -Planner Dashboard: Overview of upcoming events, a dedicated task checklist, and quick navigation.
-    -Vendor Dashboard: Centralized portal for managing booking requests (accept/reject) and viewing accepted events.
+    -Planner Dashboard: Overview of upcoming events, a dedicated task checklist, profile updates, and quick navigation.
+    -Vendor Dashboard: Centralized portal for managing booking requests (accept/reject), updating profile, and viewing read-only accepted events.
     -Authentication: Role-based access for planners, vendors, and admins using Supabase Auth.
 
 🖼️ Creative & Data Tools
@@ -45,6 +46,8 @@ Event-ually Perfect is a full-stack event planning platform that connects event 
 
     -Guest List Tools: Manage guest lists, track RSVPs, and send invitations.
     -Invitation Routes: Send invites via Gmail SMTP or simple email routes.
+    -Data Export:Generate CSV/ZIP exports of guests.
+
 
 
 
