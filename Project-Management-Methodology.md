@@ -59,7 +59,7 @@ The QUANTIX Event Planning Platform follows **Scrum methodology** with 2-4 week 
   - Backend testing and optimization
 
 #### **Full-Stack Development**
-- **Primary:** Zaneerah, Ammaarah, Imaan
+- **Primary:** Zaneerah, Ammaarah, Imaan, Raeesa
 - **Responsibilities:**
   - End-to-end feature implementation
   - Integration between frontend and backend
