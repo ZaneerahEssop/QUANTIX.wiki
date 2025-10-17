@@ -19,7 +19,7 @@ Event-ually Perfect is a full-stack event planning platform that connects event 
 * [[User Guides]]
 
 ## 🚀 Features📅 
-📅 **Event Management & Planning**
+📅 **Event Management & Planning:**
 
     \-Create & Customize: Easily create, edit, and manage all your event details.
     -Vendor & Task Master: Assign vendors, attach documents, and manage tasks and timelines.
