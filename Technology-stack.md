@@ -120,29 +120,14 @@
 - **CORS Configuration**: Proper cross-origin resource sharing setup
 - **Rate Limiting**: Protection against API abuse
 
-## 📊 Performance & Optimization
-
-### Frontend Optimization
-| Technique | Implementation | Benefit |
-|-----------|----------------|---------|
-| **Code Splitting** | React lazy loading | Reduced initial bundle size |
-| **Image Optimization** | Unsplash CDN | Fast image loading |
-| **Caching** | Browser caching | Improved page load times |
-
-### Backend Optimization
-| Technique | Implementation | Benefit |
-|-----------|----------------|---------|
-| **Database Indexing** | PostgreSQL indexes | Faster query performance |
-| **Pagination** | LIMIT/OFFSET queries | Efficient data loading |
-| **Connection Pooling** | Supabase managed | Optimized database connections |
 
 ## 🔄 Development Workflow
 
 ### Sprint Management
 | Phase | Tools | Duration |
 |-------|-------|----------|
-| **Planning** | GitHub Projects | 2-4 weeks per sprint |
-| **Development** | Git branches + PRs | Continuous development |
+| **Planning** | GitHub Projects | 2-3 weeks per sprint |
+| **Development** | Git branches  | Continuous development |
 | **Review** | GitHub PR reviews | Code quality assurance |
 | **Deployment** | Vercel + Node server | Automated/manual deployment |
 
@@ -152,57 +137,5 @@
 - **Retrospectives**: Process improvement and lessons learned
 - **Documentation**: Comprehensive documentation in GitHub Wiki
 
-## 📈 Monitoring & Analytics
-
-### Application Monitoring
-| Component | Tool | Purpose |
-|-----------|------|---------|
-| **Error Tracking** | Console logging | Application error monitoring |
-| **Performance** | Browser DevTools | Frontend performance analysis |
-| **Database** | Supabase Dashboard | Database performance monitoring |
-
-### User Analytics
-- **Event Tracking**: User interaction monitoring
-- **Performance Metrics**: Page load times and user experience
-- **Error Reporting**: User-reported issues and bug tracking
-
-## 🔮 Future Technology Considerations
-
-### Planned Upgrades
-| Component | Future Technology | Rationale |
-|-----------|------------------|-----------|
-| **State Management** | Redux Toolkit | Complex state management needs |
-| **Testing** | Cypress | End-to-end testing capabilities |
-| **Monitoring** | Sentry | Advanced error tracking and performance monitoring |
-| **CI/CD** | GitHub Actions | Automated testing and deployment |
-
-### Scalability Considerations
-- **Microservices**: Potential backend service separation
-- **Caching**: Redis for improved performance
-- **CDN**: Global content delivery optimization
-- **Load Balancing**: Multi-instance deployment support
 
 ---
-
-## 📋 Technology Summary
-
-### Core Technologies
-- **Frontend**: React 18.x, CSS3, Axios
-- **Backend**: Node.js, Express.js, Supabase
-- **Database**: PostgreSQL (via Supabase)
-- **Authentication**: Supabase Auth + Google OAuth
-- **Deployment**: Vercel (frontend), Node server (backend)
-
-### Key Integrations
-- **Unsplash API**: Photo search and inspiration
-- **Moderation API**: Content filtering
-- **Gmail SMTP**: Email delivery
-- **Supabase**: Database, auth, real-time features
-
-### Development Tools
-- **Version Control**: Git/GitHub
-- **Project Management**: GitHub Projects
-- **Code Quality**: ESLint, Prettier
-- **Design**: Figma, Lovable
-- **Testing**: Jest
-- **Documentation**: GitHub Wiki + Markdown
