@@ -69,3 +69,173 @@ We use a custom role management system built on top of Supabase.
     - **Supabase:** Stores user profiles and role information.
     - **Google Sign-In:** Provides a social authentication option.
     - **Protected Routes:** Enforces role-based access within the React application.
+
+---
+
+
+## 2) Supabase JavaScript Client
+
+- Docs: `https://supabase.com/docs/reference/javascript`
+
+### Purpose
+Database access (CRUD), storage, and real-time subscriptions from frontend and backend (backend uses service-role for privileged ops).
+
+### Example (Backend CRUD)
+```javascript
+// Backend usage (service role): inserting a message
+const { data, error } = await supabase
+  .from('messages')
+  .insert({ conversation_id, sender_id, message_text })
+  .select()
+  .single();
+```
+
+### Real-time
+Enable channel subscriptions for live updates (optional; current app primarily uses request/response and derived polling).
+
+---
+
+## 3) Unsplash API (via Backend Proxy)
+
+- Website: `https://unsplash.com/developers`
+- Docs: `https://unsplash.com/documentation`
+
+### Purpose
+Event inspiration photos in `EventDetails`. Backend proxy hides access key and handles attribution and download tracking.
+
+### Environment Variables (Backend)
+- `UNSPLASH_ACCESS_KEY`
+- `UNSPLASH_API_BASE` (default `https://api.unsplash.com`)
+
+### Endpoints (Backend)
+- `GET /api/unsplash/search?q={q}&page={n}&per_page={m}`
+- `GET /api/unsplash/photos/:photoId/download`
+
+### Controller Highlights
+```javascript
+// Backend/src/Controllers/unsplash.controller.js
+await axios.get(`${UNSPLASH_API_BASE}/search/photos`, {
+  params: { query, page, per_page },
+  headers: { Authorization: `Client-ID ${UNSPLASH_ACCESS_KEY}` }
+});
+```
+
+### Security Notes
+- Key never exposed to frontend; all calls go through backend.
+- Errors surfaced with upstream status to aid debugging.
+
+---
+
+## 4) Moderation/Profanity API
+
+### Purpose
+Censor message text before saving chat messages.
+
+### Environment Variables (Backend)
+- `MODERATION_API_URL`
+- `MODERATION_API_KEY`
+
+### Usage (Backend)
+```javascript
+// Backend/src/Controllers/chat.controller.js
+const response = await axios.post(
+  `${process.env.MODERATION_API_URL}/api/v1/check`,
+  { text: messageText },
+  { headers: { 'X-Api-Key': process.env.MODERATION_API_KEY, 'Content-Type': 'application/json' } }
+);
+const censored = response.data.censored_text;
+```
+
+### Failure Mode
+If the API fails, original message is saved (logged for diagnostics).
+
+---
+
+## 5) Gmail via Nodemailer
+
+- Nodemailer: `https://nodemailer.com/about/`
+
+### Purpose
+Send invitation emails to guests, including date/time, planner name, and optional theme.
+
+### Environment Variables (Backend)
+- `GMAIL_USER`
+- `GMAIL_APP_PASSWORD` (16‑char App Password)
+
+### Transport Setup
+```javascript
+// Backend/src/Routes/email.routes.js
+const transporter = nodemailer.createTransport({
+  service: 'gmail',
+  auth: { user: process.env.GMAIL_USER, pass: process.env.GMAIL_APP_PASSWORD }
+});
+```
+
+### Example Send
+```javascript
+await transporter.sendMail({
+  to: guestEmail,
+  subject: `🎉 You're Invited to ${eventName}!`,
+  html: emailHtml
+});
+```
+
+### Security Notes
+- Use App Passwords; never store personal passwords.
+- Validate required fields and handle failures gracefully.
+
+---
+
+## 6) Axios (HTTP Client)
+
+- Docs: `https://axios-http.com/`
+
+### Purpose
+HTTP requests to third-party services (Unsplash, Moderation API). Centralized error handling and timeouts recommended.
+
+### Example
+```javascript
+const res = await axios.get(url, { headers, params, timeout: 10000 });
+```
+
+---
+
+## 7) Security & Compliance Checklist
+
+- Secrets in `.env` files; never commit to VCS
+- Backend proxies for third-party APIs with secret keys
+- RLS enforced for all user data tables
+- Validate and sanitize user input across endpoints
+- Log upstream errors without exposing sensitive internals
+- Rate limit external calls where applicable (Unsplash)
+
+---
+
+## 8) Troubleshooting
+
+- Unsplash 401/403 → Check `UNSPLASH_ACCESS_KEY` and `UNSPLASH_API_BASE=https://api.unsplash.com`
+- Email send failures → Verify `GMAIL_USER` and `GMAIL_APP_PASSWORD`; ensure 2FA + App Password
+- Moderation API failures → Ensure `MODERATION_API_URL`/`MODERATION_API_KEY` set; service reachable
+- Supabase auth issues → Verify frontend `REACT_APP_SUPABASE_*` vars and redirect URL
+
+---
+
+## 9) Quick Reference (Env Vars)
+
+```env
+# Backend
+SUPABASE_URL=...
+SUPABASE_SERVICE_ROLE_KEY=...
+UNSPLASH_ACCESS_KEY=...
+UNSPLASH_API_BASE=https://api.unsplash.com
+MODERATION_API_URL=...
+MODERATION_API_KEY=...
+GMAIL_USER=...
+GMAIL_APP_PASSWORD=...
+
+# Frontend
+REACT_APP_SUPABASE_URL=...
+REACT_APP_SUPABASE_ANON_KEY=...
+```
+
+
