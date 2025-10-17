@@ -4,8 +4,8 @@
 ### Frontend Stack
 | Component | Technology | Version | Justification |
 |-----------|------------|---------|--------------|
-| **Framework** | React | 18.x | Component-based architecture, large ecosystem, team familiarity, excellent state management |
-| **Styling** | CSS3 + JavaScript XML (JSX) | Latest | Utility-first CSS for rapid UI development, responsive design capabilities |
+| **Framework** | React | 18 | Component-based architecture, large ecosystem, team familiarity, excellent state management |
+| **Styling** | CSS + JavaScript XML (JSX) | Latest | Utility-first CSS for rapid UI development, responsive design capabilities |
 | **State Management** | React Hooks (useState, useEffect) | Built-in | Lightweight state management without external dependencies |
 | **HTTP Client** | Axios | Latest | Promise-based HTTP client for API communication |
 | **Authentication** | Supabase Auth Client | Latest | Seamless integration with backend authentication |
@@ -13,8 +13,8 @@
 ### Backend Stack
 | Component | Technology | Version | Justification |
 |-----------|------------|---------|--------------|
-| **Runtime** | Node.js | 18.x+ | JavaScript runtime for server-side development |
-| **Framework** | Express.js | 4.x | Minimalist web framework, excellent middleware support |
+| **Runtime** | Node.js | 18 | JavaScript runtime for server-side development |
+| **Framework** | Express.js | 4 | Minimalist web framework, excellent middleware support |
 | **Database Client** | Supabase JS Client | Latest | Real-time database operations with PostgreSQL |
 | **Email Service** | Nodemailer | Latest | Reliable email delivery with Gmail SMTP integration |
 | **HTTP Client** | Axios | Latest | External API communication (Unsplash, Moderation API) |
