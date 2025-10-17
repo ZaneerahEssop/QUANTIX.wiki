@@ -17,39 +17,43 @@ Event-ually Perfect is a full-stack event planning platform that connects event 
 * [[Third-Party Code Documentation|Third-Party Code Documentation]]
 * [[User Feedback|User Feedback]]
 * [[User Guides]]
+📅 Event Management & Planning
 
-## 🚀 Features📅 
-📅 **Event Management & Planning:**
+Create & Customize: Easily create, edit, and manage all your event details.
 
-    -Create & Customize: Easily create, edit, and manage all your event details.
+Vendor & Task Master: Assign vendors, attach documents, and manage tasks and timelines.
 
-    -Vendor & Task Master: Assign vendors, attach documents, and manage tasks and timelines.
-
-    -Centralized Record: All event details (schedule, venue, theme) stored in one events collection for data integrity.
+Centralized Record: All event details (schedule, venue, theme) stored in one events collection for data integrity.
 
 🤝 Vendor & Contract Flow
 
-    \-Marketplace Search: Searchable directory with vendor profiles, services, and availability indicators.
-    -Request & Contract: Manage the full lifecycle of planner-to-vendor requests, including contract generation, rating system, and tracking.
-    -Real-Time Chat: Persistent planner-vendor communication with live updates and unread counts.\
+Marketplace Search: Searchable directory with vendor profiles, services, and availability indicators.
+
+Request & Contract: Manage the full lifecycle of planner-to-vendor requests, including contract generation, rating system, and tracking.
+
+Real-Time Chat: Persistent planner-vendor communication with live updates and unread counts.
 
 👤 User Experience
 
-    \-Planner Dashboard: Overview of upcoming events, a dedicated task checklist, profile updates, and quick navigation.
-    -Vendor Dashboard: Centralized portal for managing booking requests (accept/reject), updating profile, and viewing read-only accepted events.
-    -Authentication: Role-based access for planners, vendors, and admins using Supabase Auth.\
+Planner Dashboard: Overview of upcoming events, a dedicated task checklist, profile updates, and quick navigation.
+
+Vendor Dashboard: Centralized portal for managing booking requests (accept/reject), updating profile, and viewing read-only accepted events.
+
+Authentication: Role-based access for planners, vendors, and admins using Supabase Auth.
 
 🖼️ Creative & Data Tools
 
-    \-Unsplash Integration: Seamlessly search and use high-quality imagery for event design and theme inspiration.
-    -Data Export: Generate CSV/ZIP exports of guests, vendors, and all event artifacts.\
+Unsplash Integration: Seamlessly search and use high-quality imagery for event design and theme inspiration.
+
+Data Export: Generate CSV/ZIP exports of guests, vendors, and all event artifacts.
 
 💌 Guest Management
 
-    \-Guest List Tools: Manage guest lists, track RSVPs, and send invitations.
-    -Invitation Routes: Send invites via Gmail SMTP or simple email routes.
-    -Data Export:Generate CSV/ZIP exports of guests.\
+Guest List Tools: Manage guest lists, track RSVPs, and send invitations.
 
+Invitation Routes: Send invites via Gmail SMTP or simple email routes.
+
+Data Export: Generate CSV/ZIP exports of guests.
 
 
 
