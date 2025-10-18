@@ -81,6 +81,11 @@ Event-ually Perfect is a full-stack event planning platform that connects event 
 - **Event Visibility**: Read-only access to accepted events and details
 - **Performance Metrics**: Review analytics and customer feedback tracking
 
+### Admin Dashboard
+
+- **Vendor Verification**: Review and approve vendor registration requests before granting dashboard access.
+- **Vendor Management**: Monitor vendor accounts, including suspensions or removals if necessary.
+
 ### Authentication & Security
 - **Role-Based Access**: Secure access control for planners, vendors, and admins
 - **Supabase Auth**: Robust authentication using Google OAuth integration
