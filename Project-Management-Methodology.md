@@ -83,7 +83,9 @@ The QUANTIX Event Planning Platform follows **Scrum methodology** with 2-4 week 
   - Environment setup
   - Code review processes
 
-## 🏃‍♂️ Sprint Structure & Timeline
+##  Sprint Structure & Timeline
+
+**All proof of meeting documents, including sprint planning and sprint retros can be found [here](https://github.com/ZaneerahEssop/QUANTIX/tree/0149830ad8debc231ff4988eac289b7a3e93df4e/docs)**
 
 ### **Sprint Duration**
 - **Length:** 2-4 weeks per sprint
