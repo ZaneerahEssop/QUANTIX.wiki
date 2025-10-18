@@ -37,7 +37,13 @@ This comprehensive guide covers every aspect of using QUANTIX for both event pla
    - Contact number and email
    - Service description
 4. **Verify Email**: Check your email for verification link
-5. **First Login**: Access your vendor dashboard
+5. **First Login**: Access your vendor dashboard \
+**Please note: For you to be able to access your vendor dashboard, you first need to approve your vendor account using the admin details found  below.** 
+
+### Admin Details 
+- The admin role was introduced to ensure that vendors receive admin approval before gaining access to their dashboards or being eligible for event bookings. This measure was implemented for security and fraud prevention, protecting event planners and maintaining the platform’s integrity.
+- Admin email: jenniefergreen773@gmail.com
+- Admin password: yellowflower
 
 ### Navigation Overview
 
