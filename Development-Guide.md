@@ -6,11 +6,11 @@ This comprehensive guide explains how to set up a complete development environme
 
 Before starting development, ensure you have:
 
-- **Node.js** (v16 or higher)
-- **npm** (v8 or higher)
+- **Node.js** (v16+)
+- **npm** (v8+)
 - **Git** for version control
-- **Code Editor** (VS Code recommended)
-- **Supabase Account** (free tier available)
+- **Code Editor** (VS Code)
+- **Supabase Account** 
 - **Gmail Account** (for email functionality)
 
 ## 🗄️ 1. Development Database Setup
