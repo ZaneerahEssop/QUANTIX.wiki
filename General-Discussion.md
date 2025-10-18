@@ -102,6 +102,20 @@ This database migration represents one of the most significant technical decisio
 
 - **Data Export Features**: Limited export options and formatting issues (CHECK THIS)
 
+### 6. Testing Challenges
+#### **Primary Testing Challenges**
+- **Framework compatability**: During sprint 02, the team encountered persistent compatibility issues when using Jest for writing test scripts. Despite multiple installation attempts, Jest continuously returned a “Module not found: Error: Can’t resolve ‘react-router-dom’” error, preventing test scripts from running.
+- **Initial Solution**: To continue progress and meet the Sprint 02 testing deliverable, the team migrated to Vitest as an alternative testing framework. However, Vitest introduced additional challenges, including configuration difficulties and inconsistent test results compared to Jest.
+
+#### **Specific Testing Challenges**
+- **Version compatability**: During sprint 03, the team identified the root cause as a version conflict between React Router DOM v7 and Jest’s module resolution process.
+- **Test Execution Failures**: Component and integration tests that depended on routing functionality failed to initialize, interrupting the automation workflow and slowing development progress.
+
+#### **Resolution**
+- **Version Adjustment**: The team discovered that downgrading React Router DOM to version 6 resolved the compatibility issue, enabling Jest tests to execute correctly.
+- **Framework Restoration**: After confirming stability, Jest was reinstated as the main testing framework for the project.
+
+
 
 ## 🔮 Future Development of the Project
 
@@ -158,6 +172,7 @@ This database migration represents one of the most significant technical decisio
 - **Containerization**: Docker and Kubernetes for deployment management
 - **Advanced Caching**: Redis implementation for improved performance
 - **API Gateway**: Centralized API management and rate limiting
+
 
 ## 📊 Evaluation of the Final Project
 
