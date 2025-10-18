@@ -28,7 +28,8 @@ Our data is organized into several top-level collections, each containing docume
 1. users - Authentication & Base Data
 
 
-<img width="2000" height="1000" alt="Untitled diagram _ Mermaid Chart-2025-09-02-094451" src="https://github.com/user-attachments/assets/e6eb5112-b157-4052-b2e2-3c5ef8081a2d" />
+<img width="1279" height="1646" alt="Untitled-2" src="https://github.com/user-attachments/assets/b04ed3f3-d398-47e6-8a0b-d4092ce26681" />
+
 
 
 ---
