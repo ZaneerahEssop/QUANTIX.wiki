@@ -9,6 +9,7 @@ Event-ually Perfect is a full-stack event planning platform that connects event 
 * [[Database Schema|Database Documentation]]
 * [[Development Setup|Development Guide]]
 * [[Github Guide|Git Methodology]]
+* [[General Discussion]]
 * [[Security Audits|NPM Security Audit]]
 * [[Project Management Guide|Project Management Methodology]]
 * [[Development Plan|Roadmap]]
