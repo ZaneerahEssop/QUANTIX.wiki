@@ -4,6 +4,34 @@ This document provides a comprehensive analysis of the QUANTIX Event Planning Pl
 
 ## 🚧 Challenges Encountered in the Process
 
+
+# Firestore Database Challenges
+
+## Database Migration from Firebase Firestore to Supabase
+
+### Initial Implementation with Firebase Firestore
+
+The QUANTIX project initially began with Firebase Firestore as the primary database solution, chosen for its NoSQL flexibility and real-time capabilities. However, this decision quickly revealed significant limitations that impacted both development progress and project costs.
+
+### Cost Limitations and Restrictions
+
+The most critical challenge with Firebase Firestore was the **cost structure for essential features**. Firebase required payment for bucket storage for file uploads, which was necessary for vendor profile images, event documents, and other media assets. Additionally, the **real-time chat system required a paid subscription** to access Firebase's real-time features, making it impossible to implement the core communication functionality within the project budget. The free tier had severe limitations on file storage and data transfer, which would have quickly been exceeded with normal platform usage.
+
+### Technical Limitations
+
+Beyond cost concerns, Firestore's NoSQL structure proved limiting for the complex relational data requirements of an event planning platform. The need for relationships between users, events, vendors, guests, and contracts made the relational capabilities of PostgreSQL more suitable. Firestore's query limitations and lack of proper indexing for complex relationships created performance bottlenecks that would have worsened as the platform scaled.
+
+### Migration Decision and Benefits
+
+The decision to migrate to Supabase was driven by **significant cost savings** - Supabase provides free file storage without bucket limitations and includes real-time subscriptions in the free tier which was essential to adhere to the project briefs core features. This migration also provided **better performance** through PostgreSQL's robust relational database capabilities, proper indexing, and ACID compliance. The integrated authentication system with Google OAuth support simplified the user management implementation.
+
+### Migration Challenges
+
+The migration process required **complete database schema redesign** from NoSQL to relational database structure, involving complex data migration and extensive code refactoring. The team had to learn PostgreSQL and Supabase-specific features, which added to the development timeline but ultimately resulted in a more robust and scalable solution.
+
+This database migration represents one of the most significant technical decisions in the project. 
+
+
 ### 1. Hosting & Deployment Issues
 
 #### **Primary Hosting Challenges**
